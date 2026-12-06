@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>외벽방수 · 스카이차 견적 계산기 | 도막방수·발수제·방수크림·창틀코킹 | 가나외벽공사</title>
+  <meta name="description" content="빌라·아파트·상가 외벽방수, 도막방수제 뿜칠·도포, 침투성 발수제, 외벽 큰 균열 방수크림 보수, 창틀 코킹 시 스카이차 대여료와 자재비를 10초 만에 자동 계산합니다." />
+  <meta name="keywords" content="외벽방수 비용, 외벽 도막방수제, 외벽 방수크림, 스카이차 비용, 외벽 발수제, 창틀 외부 코킹, 외벽 크랙 보수, 로프 외벽방수, 가나외벽공사" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph (카톡/SNS 공유용) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="외벽방수 · 스카이차 견적 계산기 | 가나외벽공사" />
+  <meta property="og:description" content="층수별 스카이차 대여료부터 도막방수제·발수제·방수크림 크랙보수·창틀 코킹 자재비까지 10초 만에 계산하고 로프 시공과 비교해 보세요." />
+  <meta property="og:url" content="https://oebyeok-calc.vercel.app/" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <!-- 구글/네이버 SEO용 구조화 데이터 (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "외벽 발수제와 외벽 도막방수제의 차이는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "발수제는 벽돌이나 미장면 안으로 스며들어 빗물을 튕겨내는 방식이고, 도막방수제는 외벽 표면에 탄성 방수 피막을 직접 형성해 미세 균열까지 덮어주는 방식입니다. 누수가 심하거나 노후된 외벽에는 도막방수제 시공이 훨씬 확실합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "외벽에 조금 큰 균열(크랙)이 있을 때 방수크림을 왜 바르나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1mm 이상 벌어진 균열은 발수제나 페인트만으로 절대 막히지 않습니다. 크랙 부위를 메운 뒤 신축성이 높은 외벽 방수크림을 덧발라야 계절별 수축·팽창에도 균열이 다시 벌어지지 않고 빗물 유입을 완벽히 차단할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "스카이차 시공과 로프(달비계) 시공 중 어떤 게 더 저렴한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "스카이차는 하루 대여료만 55만~100만 원 이상 발생하며 좁은 골목이나 건물 뒷면은 진입이 어렵습니다. 창틀 코킹, 크랙 방수크림 보수, 도막방수·발수제 작업은 장비대 부담이 없는 로프 전문 직접 시공이 훨씬 경제적이고 빠릅니다."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --blue: #1d4ed8;
+      --green: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --coupang: #e11d48;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 14px 12px 94px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    }
+    header .badge {
+      display: inline-block;
+      background: #ea580c;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 6px; }
+    header p { font-size: 13.5px; color: #cbd5e1; }
+    .header-contact {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fbbf24;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .header-contact a { color: #fff; text-decoration: none; }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .section-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .step-badge {
+      font-size: 11px;
+      background: #ffedd5;
+      color: var(--accent-dark);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    /* 작업 항목 선택 카드 */
+    .work-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .work-item.checked {
+      border-color: var(--accent);
+      background: #fff7ed;
+    }
+    .work-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .work-head input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .work-title { font-size: 14.5px; font-weight: 800; color: var(--primary); }
+    .work-sub { font-size: 12px; color: var(--muted); }
+    .work-body {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #fed7aa;
+      display: none;
+    }
+    .work-item.checked .work-body { display: block; }
+
+    .tip-inline {
+      font-size: 11.8px;
+      color: #9a3412;
+      background: rgba(255,255,255,0.75);
+      border-radius: 7px;
+      padding: 7px 9px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .btn-calc {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+    }
+    .btn-calc:hover { background: var(--accent-dark); }
+
+    /* 결과 영역 */
+    #result-section { display: none; }
+
+    .warn-rope {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 11px;
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-box {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 13px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .hero-sub { font-size: 12.5px; color: #cbd5e1; }
+    .hero-big { font-size: 28px; font-weight: 900; color: #fbbf24; margin: 4px 0; letter-spacing: -0.5px; }
+    .hero-note { font-size: 12.5px; color: #e2e8f0; }
+
+    .cost-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .split-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .split-card .s-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .split-card .s-val { font-size: 16.5px; font-weight: 900; color: var(--primary); margin-top: 3px; }
+    .split-card .s-desc { font-size: 11px; color: var(--blue); font-weight: 700; margin-top: 2px; }
+
+    .detail-list { margin-bottom: 14px; }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-name { font-weight: 700; color: var(--primary); }
+    .detail-sub { font-size: 11.5px; color: var(--muted); }
+    .detail-qty { font-weight: 800; color: var(--accent-dark); white-space: nowrap; text-align: right; }
+
+    /* 핵심: 가나외벽공사 로프 직접 시공 영업 카드 */
+    .pro-cta-card {
+      background: linear-gradient(135deg, #fffbeb, #ffedd5);
+      border: 2px solid #f97316;
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .pro-cta-badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #fbbf24;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pro-cta-title { font-size: 16.5px; font-weight: 900; color: #7c2d12; margin-bottom: 6px; }
+    .pro-cta-desc { font-size: 13px; color: #431407; margin-bottom: 12px; }
+    .pro-cta-points {
+      background: rgba(255,255,255,0.78);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+    .pro-cta-points li { margin-left: 16px; margin-bottom: 4px; }
+    .pro-cta-points li:last-child { margin-bottom: 0; }
+
+    .cta-btn-group { display: grid; gap: 8px; }
+    .btn-sms {
+      display: block;
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-call {
+      display: block;
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 13px 8px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .area-tag {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9a3412;
+      margin-top: 10px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 10px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    /* 쿠팡 자재 추천 */
+    .rec-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .rec-item:last-child { border-bottom: none; }
+    .rec-name { font-size: 13.5px; font-weight: 800; color: var(--primary); }
+    .rec-desc { font-size: 11.5px; color: var(--muted); }
+    .btn-buy {
+      background: var(--coupang);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    /* 다이나믹 배너 */
+    .ad-slot { margin: 16px 0; text-align: center; overflow: hidden; border-radius: 10px; }
+    .disclosure { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+    /* SEO 가이드 */
+    .guide h2 { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: var(--primary); }
+    .guide h3 { font-size: 14px; font-weight: 800; margin: 14px 0 6px; color: var(--accent-dark); }
+    .guide p, .guide li { font-size: 13.5px; color: #475569; margin-bottom: 5px; }
+    .guide ul { padding-left: 18px; }
+    .price-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+    .price-table th, .price-table td { border: 1px solid var(--border); padding: 7px 5px; text-align: center; }
+    .price-table th { background: #f8fafc; font-weight: 800; }
+
+    details { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    details:last-child { border-bottom: none; }
+    summary { font-size: 13.8px; font-weight: 700; cursor: pointer; color: var(--primary); }
+    details p { margin-top: 7px; font-size: 13px; color: #475569; }
+
+    /* 다른 계산기 허브 */
+    .hub-box {
+      background: #1e293b;
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+    .hub-title { font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+    .hub-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .hub-link:last-child { margin-bottom: 0; }
+
+    footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 18px; }
+
+    /* 모바일 하단 고정 문의 바 */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: center;
+      z-index: 999;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.2);
+    }
+    .sticky-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+    .sticky-call {
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px 8px;
+      border-radius: 9px;
+    }
+    .sticky-sms {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 460px) {
+      header h1 { font-size: 18.5px; }
+      .hero-big { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">빌라 · 아파트 · 상가 외벽 누수 전문 계산</span>
+      <h1>외벽방수 · 스카이차 견적 계산기</h1>
+      <p>스카이차 장비대와 도막방수제·발수제·방수크림 크랙보수·창틀 코킹 자재비를 한 번에 산출합니다.</p>
+      <div class="header-contact">
+        <span>가나외벽공사 (로프·외벽방수 직접 시공)</span>
+        <a href="tel:01062161208">상담 010-6216-1208</a>
+      </div>
+    </header>
+
+    <!-- 1단계: 스카이차 & 현장 조건 -->
+    <div class="card">
+      <div class="section-title">
+        <span>1. 건물 층수 및 스카이차 조건</span>
+        <span class="step-badge">장비대 계산</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="sky-ton">건물 층수 (필요 스카이차)</label>
+          <select id="sky-ton">
+            <option value="1t">1~5층 (1톤 스카이 · ~18m)</option>
+            <option value="3.5t" selected>6~8층 (2.5~3.5톤 · ~28m)</option>
+            <option value="5t">9~12층 (5톤 스카이 · ~40m)</option>
+            <option value="5t_high">13층 이상 (5톤 대형 고층)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sky-time">예상 장비 사용 시간</label>
+          <select id="sky-time">
+            <option value="half">반나절 (4시간 · 소규모 보수)</option>
+            <option value="day" selected>하루 (8시간 · 일반 외벽 작업)</option>
+            <option value="two">2일 (넓은 면적 · 도막/도장)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="site-access">스카이차 진입 및 주차 여건</label>
+        <select id="site-access">
+          <option value="good">도로변 · 주차장 넓음 (스카이차 진입 가능)</option>
+          <option value="narrow">좁은 주택가 골목 · 전신주/전선 장애물 있음</option>
+          <option value="back">건물 뒷면 · 옆면 협소 공간 (스카이차 진입 불가)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 2단계: 시공 항목 선택 -->
+    <div class="card">
+      <div class="section-title">
+        <span>2. 필요한 외벽 작업 선택 (중복 가능)</span>
+        <span class="step-badge">자재비 계산</span>
+      </div>
+
+      <!-- 1) 창틀 코킹 -->
+      <div class="work-item checked" id="card-caulk">
+        <label class="work-head">
+          <input type="checkbox" id="chk-caulk" checked onchange="toggleWork('caulk')" />
+          <div>
+            <div class="work-title">창틀 외부 실리콘 코킹 (빗물 누수 보수)</div>
+            <div class="work-sub">기존 노후 실리콘 제거 + 프라이머 + 외장용 실리콘 재시공</div>
+          </div>
+        </label>
+        <div class="work-body">
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="c-windows">시공할 창문 개수</label>
+              <input type="number" id="c-windows" value="3" min="1" max="100" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="c-size">창문 크기 기준</label>
+              <select id="c-size">
+                <option value="6">작은방·주방창 (둘레 약 6m)</option>
+                <option value="8" selected>일반 안방·베란다창 (둘레 약 8m)</option>
+                <option value="11">대형 거실 확장창 (둘레 약 11m)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2) 외벽 크랙 보수 + 방수크림 -->
+      <div class="work-item checked" id="card-crack">
+        <label class="work-head">
+          <input type="checkbox" id="chk-crack" checked onchange="toggleWork('crack')" />
+          <div>
+            <div class="work-title">외벽 크랙(균열) 보수 + 큰 균열 방수크림 도포</div>
+            <div class="work-sub">실금 퍼티씰 보수 및 벌어진 큰 균열 고탄성 방수크림 덧바름</div>
+          </div>
+        </label>
+        <div class="work-body">
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="cr-len">예상 균열 총 길이 (m)</label>
+              <input type="number" id="cr-len" value="15" min="1" max="500" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="cr-level">균열 크기 / 보강 공법</label>
+              <select id="cr-level">
+                <option value="fine">미세 실금 위주 (아크릴필러·퍼티씰)</option>
+                <option value="cream" selected>조금 큰 균열 포함 (퍼티 + 방수크림 보강)</option>
+                <option value="severe">깊은 균열·탈락 (보수몰탈 + 방수크림 + 메쉬)</option>
+              </select>
+            </div>
+          </div>
+          <div class="tip-inline">※ 조금 큰 균열(1~3mm 이상)은 퍼티 후 고탄성 <strong>방수크림</strong>을 넓게 덧발라야 수축·팽창으로 인한 누수 재발을 막습니다.</div>
+        </div>
+      </div>
+
+      <!-- 3) 외벽 도막방수제 도포/뿜칠 (신규 추가) -->
+      <div class="work-item checked" id="card-membrane">
+        <label class="work-head">
+          <input type="checkbox" id="chk-membrane" checked onchange="toggleWork('membrane')" />
+          <div>
+            <div class="work-title">외벽 도막방수제 뿜칠 · 도포 (강력 피막 방수)</div>
+            <div class="work-sub">표면에 탄성 방수막 형성 · 미세 크랙 및 심한 빗물 누수 차단 (2회 도포)</div>
+          </div>
+        </label>
+        <div class="work-body">
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label for="mb-w">시공 벽면 가로 (m)</label>
+              <input type="number" id="mb-w" value="10" min="1" step="0.5" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="mb-h">시공 벽면 높이 (m)</label>
+              <input type="number" id="mb-h" value="12" min="1" step="0.5" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="mb-type">도막방수제 타입</label>
+            <select id="mb-type">
+              <option value="clear" selected>외벽 투명 도막방수제 (적벽돌·타일·석재 외관 유지)</option>
+              <option value="elastic">고탄성 외벽 도막방수제 (미장·드라이비트·컬러 마감)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4) 외벽 발수제 -->
+      <div class="work-item" id="card-repel">
+        <label class="work-head">
+          <input type="checkbox" id="chk-repel" onchange="toggleWork('repel')" />
+          <div>
+            <div class="work-title">외벽 침투성 발수제 뿜칠 (적벽돌·미장·석재)</div>
+            <div class="work-sub">벽체 기공 속으로 침투해 빗물 흡수 방지 (2회 듬뿍 도포 기준)</div>
+          </div>
+        </label>
+        <div class="work-body">
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="r-w">시공 벽면 가로 (m)</label>
+              <input type="number" id="r-w" value="10" min="1" step="0.5" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="r-h">시공 벽면 높이 (m)</label>
+              <input type="number" id="r-h" value="12" min="1" step="0.5" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5) 외벽 페인트 -->
+      <div class="work-item" id="card-paint">
+        <label class="work-head">
+          <input type="checkbox" id="chk-paint" onchange="toggleWork('paint')" />
+          <div>
+            <div class="work-title">외벽 방수 · 수성페인트 도장</div>
+            <div class="work-sub">수용성 바인더 1회 + 외부 수성페인트 2회 표준 시공 기준</div>
+          </div>
+        </label>
+        <div class="work-body">
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="p-w">도장 벽면 가로 (m)</label>
+              <input type="number" id="p-w" value="10" min="1" step="0.5" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="p-h">도장 벽면 높이 (m)</label>
+              <input type="number" id="p-h" value="12" min="1" step="0.5" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-calc" onclick="calculate(true)">스카이차 + 자재 예상 견적 계산하기</button>
+    </div>
+
+    <!-- 3단계: 계산 결과 -->
+    <div id="result-section">
+      <div class="card">
+        <div class="section-title">예상 견적 결과 (스카이차 직접 호출 기준)</div>
+        <div id="access-warn"></div>
+
+        <div class="hero-box">
+          <div class="hero-sub">스카이차 대여료 + 필수 자재비 합계 (작업 인건비 제외)</div>
+          <div class="hero-big" id="res-total">0원</div>
+          <div class="hero-note" id="res-labor-note">-</div>
+        </div>
+
+        <div class="cost-split">
+          <div class="split-card">
+            <div class="s-label">스카이차 장비대</div>
+            <div class="s-val" id="res-sky-cost">0원</div>
+            <div class="s-desc" id="res-sky-desc">-</div>
+          </div>
+          <div class="split-card">
+            <div class="s-label">예상 방수 자재비</div>
+            <div class="s-val" id="res-mat-cost">0원</div>
+            <div class="s-desc">부자재·로스율 반영</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="font-size:14px; margin-bottom:6px;">필요 자재 및 장비 산출 내역</div>
+        <div class="detail-list" id="res-details"></div>
+
+        <button type="button" class="copy-btn" id="btn-copy">계산 내역 텍스트 복사하기</button>
+      </div>
+
+      <!-- 핵심: 가나외벽공사 로프 직접 시공 영업 카드 -->
+      <div class="pro-cta-card">
+        <span class="pro-cta-badge">가나외벽공사 · 스카이차 장비대 절약 상담</span>
+        <div class="pro-cta-title" id="pro-title">스카이차 비용 아끼는 로프 직접 시공 무료 상담</div>
+        <div class="pro-cta-desc">
+          스카이차는 하루 대여료만 수십만 원이 들어가고, 일반인이 직접 올라가면 추락 위험과 프라이머·방수크림 누락으로 비가 올 때 다시 누수가 재발하기 쉽습니다.
+        </div>
+        <ul class="pro-cta-points">
+          <li><strong>로프(달비계) 직접 시공:</strong> 비싼 스카이차 장비대 없이 합리적인 비용으로 시공</li>
+          <li><strong>좁은 골목 · 건물 뒷면 OK:</strong> 스카이차 진입 불가 구역도 깔끔하게 작업</li>
+          <li><strong>정석 자재 책임 시공:</strong> 외장 실리콘 · 방수크림 크랙보수 · 도막방수/발수제</li>
+        </ul>
+        <div class="cta-btn-group">
+          <button type="button" class="btn-sms" onclick="sendSmsQuote()">계산 내역 그대로 무료 문자 견적 받기 (010-6216-1208) →</button>
+          <a class="btn-call" id="link-call" href="tel:01062161208">가나외벽공사 바로 전화 상담 (010-6216-1208)</a>
+        </div>
+        <div class="area-tag" id="service-area-text"></div>
+      </div>
+
+      <!-- 쿠팡 자재 추천 -->
+      <div class="card">
+        <div class="section-title" style="font-size:14.5px;">외벽방수 · 도막방수제 · 방수크림 자재 최저가 확인</div>
+        <div id="rec-list"></div>
+        <p class="disclosure">※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+    </div>
+
+    <!-- 쿠팡 파트너스 다이나믹 배너 (AF4757238) -->
+    <div class="ad-slot">
+      <script src="https://ads-partners.coupang.com/g.js"></script>
+      <script>
+        try {
+          new PartnersCoupang.G({
+            id: 1061204,
+            template: "carousel",
+            trackingCode: "AF4757238",
+            width: "100%",
+            height: "140",
+            tsource: ""
+          });
+        } catch (e) {}
+      </script>
+      <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
+    <!-- SEO 실전 가이드 & FAQ -->
+    <article class="card guide">
+      <h2>외벽 발수제 vs 도막방수제, 무엇을 써야 할까?</h2>
+      <p>외벽 누수 현장에서는 벽면 재질과 균열 상태에 따라 <strong>침투성 발수제</strong>와 <strong>도막방수제</strong>를 정확히 구분해 써야 재발을 막을 수 있습니다.</p>
+
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>침투성 발수제</th>
+            <th>외벽 도막방수제</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>방수 원리</td><td>벽체 기공 속 침투 발수</td><td>외벽 표면에 탄성 방수막 형성</td></tr>
+          <tr><td>미세 크랙 커버</td><td>불가 (크랙 보수 필수)</td><td>실금(미세 크랙) 피막 커버 가능</td></tr>
+          <tr><td>적합한 외벽</td><td>상태 양호한 적벽돌·석재</td><td>노후 외벽·누수 심한 미장/드라이비트</td></tr>
+          <tr><td>18L 1말 시공면적</td><td>약 70~80㎡ (1회 기준)</td><td>약 35~40㎡ (2회 도막 형성 기준)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>스카이차 층수별 평균 대여료 (수도권 기준)</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>장비 규격</th>
+            <th>작업 층수</th>
+            <th>반나절 (4시간)</th>
+            <th>하루 (8시간)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1톤 스카이</td><td>1 ~ 5층</td><td>약 35~40만 원</td><td>약 55~60만 원</td></tr>
+          <tr><td>2.5 ~ 3.5톤</td><td>6 ~ 8층</td><td>약 45~50만 원</td><td>약 65~75만 원</td></tr>
+          <tr><td>5톤 스카이</td><td>9 ~ 12층</td><td>약 55~65만 원</td><td>약 80~90만 원</td></tr>
+          <tr><td>5톤 고층형</td><td>13층 이상</td><td>약 70~80만 원</td><td>약 100만 원~</td></tr>
+        </tbody>
+      </table>
+
+      <h3>외벽 누수 보수 현장 핵심 포인트</h3>
+      <ul>
+        <li><strong>큰 균열엔 방수크림 보강 필수:</strong> 1mm 이상 벌어진 크랙은 일반 페인트나 발수제로 막히지 않습니다. 퍼티·몰탈 충진 후 <strong>고탄성 방수크림</strong>을 넓게 도포해야 건물이 미세하게 움직여도 방수층이 찢어지지 않습니다.</li>
+        <li><strong>창틀 기존 실리콘 완전 제거:</strong> 낡은 실리콘 위에 덧방하면 금방 들뜹니다. 완전 제거 → 전용 프라이머 → 외장용 실리콘(다우실 등) 순서를 지켜야 합니다.</li>
+        <li><strong>완전 건조 후 시공:</strong> 비 온 뒤 벽체 속 습기가 남은 상태에서 도막방수제를 바르면 들뜸(부풀음)이 생기므로, 최소 2일 이상 맑은 날 시공해야 합니다.</li>
+      </ul>
+
+      <h3>자주 묻는 질문 (FAQ)</h3>
+      <details>
+        <summary>Q. 외벽 누수 사진만 보내도 대략적인 견적을 알 수 있나요?</summary>
+        <p>네. 누수되는 부위와 건물 외벽 전체 사진, 대략적인 층수를 문자(010-6216-1208)로 보내주시면 스카이차 필요 여부와 로프 직접 시공 가능 여부, 예상 견적을 빠르게 안내해 드립니다.</p>
+      </details>
+      <details>
+        <summary>Q. 도막방수제 시공 시 뿜칠(에어리스)과 롤러 중 어느 게 좋나요?</summary>
+        <p>거친 적벽돌·드라이비트·요철이 많은 외벽은 뿜칠로 구석구석 채운 뒤 롤러로 눌러주는 방식이 밀착력이 가장 높으며, 일반 평탄한 벽면은 롤러 2회 이상 꼼꼼히 도포해도 충분한 방수 피막이 형성됩니다.</p>
+      </details>
+    </article>
+
+    <!-- 기존 계산기 상호 연결 허브 -->
+    <div class="hub-box">
+      <div class="hub-title">무료 집수리 · 자재 계산기 모음</div>
+      <a class="hub-link" href="https://bangsu-calc.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <span>옥상 우레탄 방수 · 페인트 · 실리콘 자재 계산기</span>
+        <span>바로가기 →</span>
+      </a>
+      <a class="hub-link" href="https://danyeol-calc.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <span>겨울 결로 · 곰팡이 셀프 단열(이보드) 계산기</span>
+        <span>바로가기 →</span>
+      </a>
+      <a class="hub-link" href="https://nanbang-calc.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <span>겨울 난방기(온풍기·히터·장판) 전기세 계산기</span>
+        <span>바로가기 →</span>
+      </a>
+    </div>
+
+    <footer>
+      <p><strong>가나외벽공사</strong> | 외벽 로프방수 · 창틀코킹 · 도막방수 · 크랙보수 · 옥상방수 | 문의: 010-6216-1208</p>
+      <p style="margin-top:4px;">본 계산기의 스카이차 대여료 및 자재비는 수도권 평균 참고 시세이며, 실제 견적은 현장 구조와 시공 난이도에 따라 달라질 수 있습니다.</p>
+    </footer>
+  </div>
+
+  <!-- 모바일 하단 고정 문의 바 -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="sticky-call" id="sticky-call-btn" href="tel:01062161208">전화 상담 (가나외벽공사)</a>
+      <button type="button" class="sticky-sms" onclick="sendSmsQuote()">계산 내역 문자 견적</button>
+    </div>
+  </div>
+
+  <script>
+    // 업체 정보 (가나외벽공사)
+    const CONTACT = {
+      companyName: "가나외벽공사",
+      phoneDisplay: "010-6216-1208",
+      phoneRaw: "01062161208",
+      serviceArea: "가나외벽공사 | 서울 · 인천 · 수도권 전 지역 출장 | 로프 외벽방수 · 창틀코킹 · 도막방수 직접 시공"
+    };
+
+    // 쿠팡 파트너스 링크 (AF4757238)
+    // [완료] 표시는 기존 발급하신 본인 링크 적용됨 / [교체 필요] 2개만 파트너스 단축 링크로 바꾸세요
+    const COUPANG_LINKS = {
+      silicone_ext:    "https://link.coupang.com/a/i7uWFCXcNU", // [완료] 외장용 실리콘
+      paint_repellent: "https://link.coupang.com/a/i7uTPMawHQ", // [완료] 외벽 침투성 발수제
+      paint_ext:       "https://link.coupang.com/a/i7uPDBFp3A", // [완료] 외부 수성페인트
+      paint_binder:    "https://link.coupang.com/a/i7uSovv3YG", // [완료] 수용성 바인더
+      mortar_polymer:  "https://link.coupang.com/a/i7uYbZFDqu", // [완료] 경량 폴리머 보수몰탈
+      paint_tools:     "https://link.coupang.com/a/i7uVpaRv6z", // [완료] 롤러·시공 부자재
+      // ▼ 아래 2개 신규 항목만 쿠팡 파트너스에서 간편 링크 발급 후 교체해 주세요 ▼
+      membrane_coat:    "https://www.coupang.com/np/search?q=%EC%99%B8%EB%B2%BD+%EB%8F%84%EB%A7%89%EB%B0%A9%EC%88%98%EC%A0%9C+%ED%88%AC%EB%AA%85+%ED%83%84%EC%84%B1",
+      waterproof_cream: "https://www.coupang.com/np/search?q=%EC%99%B8%EB%B2%BD+%EB%B0%A9%EC%88%98%ED%81%AC%EB%A6%BC+%ED%81%AC%EB%9E%99%EB%B3%B4%EC%88%98"
+    };
+
+    const SKY_RATES = {
+      "1t":      { name: "1톤 스카이차 (1~5층)",    half: 380000, day: 580000, two: 1160000 },
+      "3.5t":    { name: "2.5~3.5톤 스카이 (6~8층)", half: 480000, day: 700000, two: 1400000 },
+      "5t":      { name: "5톤 스카이차 (9~12층)",   half: 600000, day: 850000, two: 1700000 },
+      "5t_high": { name: "5톤 고층 스카이 (13층+)", half: 750000, day: 1050000, two: 2100000 }
+    };
+
+    const TIME_LABELS = { half: "반나절(4시간)", day: "하루(8시간)", two: "2일" };
+    let lastSummaryText = "";
+
+    function toggleWork(key) {
+      const checked = document.getElementById("chk-" + key).checked;
+      document.getElementById("card-" + key).classList.toggle("checked", checked);
+    }
+
+    function fmt(n) {
+      return (Math.round(n / 1000) * 1000).toLocaleString("ko-KR");
+    }
+
+    function calculate(shouldScroll) {
+      const tonKey = document.getElementById("sky-ton").value;
+      const timeKey = document.getElementById("sky-time").value;
+      const access = document.getElementById("site-access").value;
+
+      const useCaulk = document.getElementById("chk-caulk").checked;
+      const useCrack = document.getElementById("chk-crack").checked;
+      const useMembrane = document.getElementById("chk-membrane").checked;
+      const useRepel = document.getElementById("chk-repel").checked;
+      const usePaint = document.getElementById("chk-paint").checked;
+
+      if (!useCaulk && !useCrack && !useMembrane && !useRepel && !usePaint) {
+        if (shouldScroll) alert("최소 1개 이상의 외벽 작업 항목을 선택해 주세요.");
+        return;
+      }
+
+      const skyInfo = SKY_RATES[tonKey];
+      const skyCost = skyInfo[timeKey];
+
+      let matCost = 0;
+      let details = [];
+      let workNames = [];
+      let smsLines = [];
+
+      details.push({
+        name: `스카이차 대여 (${skyInfo.name})`,
+        sub: `${TIME_LABELS[timeKey]} 수도권 평균 기준`,
+        qty: `약 ${fmt(skyCost)}원`
+      });
+
+      // 1. 창틀 외부 코킹
+      if (useCaulk) {
+        const winCnt = Math.max(1, parseInt(document.getElementById("c-windows").value, 10) || 1);
+        const winPeri = parseFloat(document.getElementById("c-size").value) || 8;
+        const totalM = winCnt * winPeri;
+        const silCount = Math.max(2, Math.ceil((totalM * 92) / 300));
+        const priCount = Math.max(1, Math.ceil(totalM / 60));
+        const cost = (silCount * 6000) + (priCount * 18000) + 25000;
+        matCost += cost;
+        workNames.push("창틀코킹");
+        smsLines.push(`- 창틀코킹: 창문 ${winCnt}개소 (약 ${totalM}m / 실리콘 ${silCount}개)`);
+
+        details.push({
+          name: `외장용 실리콘 (300ml) + 전용 프라이머`,
+          sub: `창문 ${winCnt}개소 (총 약 ${totalM}m) · 백업재/부자재 포함`,
+          qty: `실리콘 ${silCount}개 · 프라이머 ${priCount}통`
+        });
+      }
+
+      // 2. 외벽 크랙 보수 + 큰 균열 방수크림
+      if (useCrack) {
+        const crLen = Math.max(1, parseFloat(document.getElementById("cr-len").value) || 10);
+        const crLevel = document.getElementById("cr-level").value;
+        const puttyCnt = Math.max(1, Math.ceil(crLen / 12));
+
+        if (crLevel === "fine") {
+          const cost = (puttyCnt * 28000) + 20000;
+          matCost += cost;
+          workNames.push("크랙보수");
+          smsLines.push(`- 크랙보수(실금): 약 ${crLen}m (아크릴필러·퍼티 ${puttyCnt}통)`);
+          details.push({
+            name: `외벽 크랙 보수재 (아크릴필러 · 퍼티씰)`,
+            sub: `미세 실금 총 ${crLen}m 기준`,
+            qty: `${puttyCnt}통`
+          });
+        } else if (crLevel === "cream") {
+          const creamCnt = Math.max(1, Math.ceil(crLen / 15)); // 4kg 기준 15m 보강
+          const cost = (puttyCnt * 28000) + (creamCnt * 38000) + 25000;
+          matCost += cost;
+          workNames.push("크랙+방수크림");
+          smsLines.push(`- 크랙보수(큰 균열): 약 ${crLen}m (퍼티 ${puttyCnt}통 + 방수크림 ${creamCnt}통)`);
+          details.push({
+            name: `크랙 보수 퍼티 + 고탄성 외벽 방수크림 (4kg)`,
+            sub: `조금 큰 균열 총 ${crLen}m 기준 · 방수크림 넓게 덧바름 보강`,
+            qty: `퍼티 ${puttyCnt}통 · 방수크림 ${creamCnt}통`
+          });
+        } else {
+          const mortarBags = Math.max(1, Math.ceil(crLen / 10));
+          const creamCnt = Math.max(1, Math.ceil(crLen / 12));
+          const cost = (mortarBags * 22000) + (creamCnt * 38000) + 35000;
+          matCost += cost;
+          workNames.push("깊은크랙+방수크림");
+          smsLines.push(`- 깊은 크랙보수: 약 ${crLen}m (보수몰탈 ${mortarBags}포 + 방수크림 ${creamCnt}통 + 메쉬)`);
+          details.push({
+            name: `경량 폴리머 보수몰탈 + 방수크림 + 유리섬유 메쉬`,
+            sub: `깊은 균열·탈락 부위 총 ${crLen}m 기준`,
+            qty: `몰탈 ${mortarBags}포 · 방수크림 ${creamCnt}통`
+          });
+        }
+      }
+
+      // 3. 외벽 도막방수제 도포/뿜칠
+      if (useMembrane) {
+        const mw = Math.max(1, parseFloat(document.getElementById("mb-w").value) || 10);
+        const mh = Math.max(1, parseFloat(document.getElementById("mb-h").value) || 10);
+        const mbType = document.getElementById("mb-type").value;
+        const netArea = mw * mh * 0.85; // 창문 15% 공제
+        const isClear = mbType === "clear";
+        const covPerCan2Coats = isClear ? 40 : 35; // 18L/18kg 2회 도포 기준
+        const cans = Math.max(1, Math.ceil(netArea / covPerCan2Coats));
+        const unitPrice = isClear ? 115000 : 125000;
+        const cost = (cans * unitPrice) + 35000;
+        matCost += cost;
+
+        const mbName = isClear ? "외벽 투명 도막방수제 (18L)" : "고탄성 외벽 도막방수제 (18kg)";
+        workNames.push("도막방수");
+        smsLines.push(`- 외벽 도막방수: ${mw}×${mh}m (순면적 약 ${netArea.toFixed(0)}㎡ / ${isClear ? "투명" : "고탄성"} ${cans}말)`);
+
+        details.push({
+          name: `${mbName} · 2회 도포/뿜칠`,
+          sub: `벽면 ${mw}×${mh}m (창문 공제 약 ${netArea.toFixed(0)}㎡ · 롤러/에어리스 부자재 포함)`,
+          qty: `${cans}말`
+        });
+      }
+
+      // 4. 외벽 침투성 발수제
+      if (useRepel) {
+        const rw = Math.max(1, parseFloat(document.getElementById("r-w").value) || 10);
+        const rh = Math.max(1, parseFloat(document.getElementById("r-h").value) || 10);
+        const netArea = rw * rh * 0.85;
+        const cans = Math.max(1, Math.ceil((netArea * 2) / 75));
+        const cost = (cans * 85000) + 25000;
+        matCost += cost;
+        workNames.push("발수제");
+        smsLines.push(`- 외벽 발수제: ${rw}×${rh}m (순면적 약 ${netArea.toFixed(0)}㎡ / ${cans}말)`);
+
+        details.push({
+          name: `외벽 침투성 발수제 (18L 말통) · 2회 도포`,
+          sub: `벽면 ${rw}×${rh}m (창문 공제 약 ${netArea.toFixed(0)}㎡)`,
+          qty: `${cans}말`
+        });
+      }
+
+      // 5. 외벽 수성페인트 도장
+      if (usePaint) {
+        const pw = Math.max(1, parseFloat(document.getElementById("p-w").value) || 10);
+        const ph = Math.max(1, parseFloat(document.getElementById("p-h").value) || 10);
+        const netArea = pw * ph * 0.85;
+        const binderCans = Math.max(1, Math.ceil(netArea / 120));
+        const paintCans = Math.max(1, Math.ceil(netArea / 48));
+        const cost = (binderCans * 55000) + (paintCans * 75000) + 35000;
+        matCost += cost;
+        workNames.push("외벽도장");
+        smsLines.push(`- 외벽 도장: ${pw}×${ph}m (바인더 ${binderCans}말 + 수성페인트 ${paintCans}말)`);
+
+        details.push({
+          name: `수용성 바인더 + 외부 수성페인트 (18L)`,
+          sub: `벽면 ${pw}×${ph}m (창문 공제 약 ${netArea.toFixed(0)}㎡ · 2회 도장)`,
+          qty: `바인더 ${binderCans}말 · 페인트 ${paintCans}말`
+        });
+      }
+
+      const totalSelf = skyCost + matCost;
+      const estProSkyLow = totalSelf + (timeKey === "two" ? 650000 : 350000);
+      const estProSkyHigh = totalSelf + (timeKey === "two" ? 1200000 : 600000);
+
+      let warnHtml = "";
+      if (access === "back") {
+        warnHtml = `<div class="warn-rope">🚨 선택하신 [건물 뒷면·협소 공간]은 스카이차 진입 자체가 불가능합니다. 장비대 0원인 <strong>가나외벽공사 로프(달비계) 직접 시공</strong>으로 진행하셔야 작업이 가능합니다.</div>`;
+      } else if (access === "narrow") {
+        warnHtml = `<div class="warn-rope">⚠️ 좁은 골목·전선 장애물 구간은 스카이차 세팅이 안 되거나 추가 비용이 발생할 수 있습니다. <strong>로프 직접 시공</strong>이 훨씬 안전하고 경제적입니다.</div>`;
+      }
+      document.getElementById("access-warn").innerHTML = warnHtml;
+
+      document.getElementById("res-total").textContent = `약 ${fmt(totalSelf)}원`;
+      document.getElementById("res-labor-note").textContent =
+        `※ 스카이차 + 기술자 인건비 포함 시 약 ${fmt(estProSkyLow)}원 ~ ${fmt(estProSkyHigh)}원 수준`;
+
+      document.getElementById("res-sky-cost").textContent = `약 ${fmt(skyCost)}원`;
+      document.getElementById("res-sky-desc").textContent = `${skyInfo.name} · ${TIME_LABELS[timeKey]}`;
+      document.getElementById("res-mat-cost").textContent = `약 ${fmt(matCost)}원`;
+
+      document.getElementById("res-details").innerHTML = details.map(d => `
+        <div class="detail-row">
+          <div>
+            <div class="detail-name">${d.name}</div>
+            <div class="detail-sub">${d.sub}</div>
+          </div>
+          <div class="detail-qty">${d.qty}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("pro-title").textContent =
+        `스카이차 비용(${fmt(skyCost)}원) 아끼는 로프 직접 시공 무료 상담`;
+
+      const accessLabel = access === "good" ? "진입 양호" : (access === "narrow" ? "좁은 골목/전선 있음" : "건물 뒷면/진입 불가");
+      lastSummaryText =
+`[${CONTACT.companyName} 외벽방수 견적 문의]
+- 층수/장비: ${skyInfo.name} (${TIME_LABELS[timeKey]})
+- 현장 여건: ${accessLabel}
+- 희망 작업: ${workNames.join(", ")}
+${smsLines.join("\n")}
+- 계산기 참고액(장비+자재): 약 ${fmt(totalSelf)}원
+(시공 지역과 외벽 사진을 함께 보내주시면 정확히 안내해 드립니다.)`;
+
+      const recs = [
+        { name: "외벽 도막방수제 (투명 · 고탄성 18L)", desc: "표면 방수막 형성 · 미세 크랙·누수 심한 외벽용", link: COUPANG_LINKS.membrane_coat },
+        { name: "고탄성 외벽 방수크림 (크랙 보강용)", desc: "조금 큰 균열·갈라짐 부위 탄성 방수 보강", link: COUPANG_LINKS.waterproof_cream },
+        { name: "외장 전용 실리콘 (창틀 코킹용)", desc: "내후성 우수 · 외부 창틀 빗물 차단", link: COUPANG_LINKS.silicone_ext },
+        { name: "외벽 침투성 발수제 (18L)", desc: "적벽돌·미장면 빗물 흡수 차단", link: COUPANG_LINKS.paint_repellent },
+        { name: "경량 폴리머 보수몰탈 (20kg)", desc: "깊은 외벽 크랙·콘크리트 탈락 보수용", link: COUPANG_LINKS.mortar_polymer },
+        { name: "외부 수성페인트 · 바인더 · 시공 부자재", desc: "외벽 방수 도장 및 롤러·연장봉 세트", link: COUPANG_LINKS.paint_ext }
+      ];
+      document.getElementById("rec-list").innerHTML = recs.map(r => `
+        <div class="rec-item">
+          <div>
+            <div class="rec-name">${r.name}</div>
+            <div class="rec-desc">${r.desc}</div>
+          </div>
+          <a class="btn-buy" href="${r.link}" target="_blank" rel="noopener noreferrer nofollow">최저가 보기</a>
+        </div>
+      `).join("");
+
+      const resEl = document.getElementById("result-section");
+      resEl.style.display = "block";
+      if (shouldScroll) {
+        resEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function sendSmsQuote() {
+      if (!lastSummaryText) calculate(false);
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const sep = isIOS ? "&" : "?";
+      const smsUrl = `sms:${CONTACT.phoneRaw}${sep}body=${encodeURIComponent(lastSummaryText)}`;
+      window.location.href = smsUrl;
+    }
+
+    document.getElementById("btn-copy").addEventListener("click", function () {
+      const btn = this;
+      navigator.clipboard.writeText(lastSummaryText).then(() => {
+        const origin = btn.textContent;
+        btn.textContent = "복사 완료! 문자(010-6216-1208)에 붙여넣어 문의하세요";
+        setTimeout(() => { btn.textContent = origin; }, 2200);
+      }).catch(() => {
+        alert("복사에 실패했습니다. 화면을 캡처해 사용해 주세요.");
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("service-area-text").textContent = CONTACT.serviceArea;
+      calculate(false);
+    });
+  </script>
+</body>
+</html>
